@@ -1,0 +1,81 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  background: #0f1720;
+  color: #d7e0ea;
+  font-size: 14px;
+}
+header {
+  padding: 18px 28px;
+  background: #16212e;
+  border-bottom: 1px solid #243447;
+}
+h1 { margin: 0 0 10px; font-size: 20px; }
+h1 .sub { font-size: 13px; color: #7d8fa3; font-weight: normal; margin-left: 10px; }
+h2 { font-size: 15px; margin: 0 0 14px; color: #9fc0e8; }
+.badges { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.badge, .chip {
+  padding: 5px 12px; border-radius: 14px; font-size: 13px;
+  border: 1px solid #2c4058; background: #1b2a3a;
+}
+.badge { font-weight: 700; letter-spacing: .5px; }
+.badge.HEALTHY { background: #14361f; color: #6fe39a; border-color: #22603c; }
+.badge.DEGRADED { background: #3d2f12; color: #f0c36d; border-color: #7a5c1e; }
+.badge.REBUILDING { background: #123047; color: #7cc4ff; border-color: #235b8c; }
+.badge.PRIMARY_OFFLINE { background: #3d171c; color: #ff8f9a; border-color: #7c2730; }
+.chip .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+.dot.on { background: #57d987; }
+.dot.off { background: #e05d68; }
+.chip.meta { color: #8aa0b8; }
+.panel {
+  margin: 18px 28px; padding: 18px 20px;
+  background: #16212e; border: 1px solid #243447; border-radius: 10px;
+}
+.controls { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn {
+  padding: 9px 16px; border-radius: 7px; border: 1px solid #33506e;
+  background: #1d3045; color: #cfe0f2; cursor: pointer; font-size: 13px;
+}
+.btn:hover:not(:disabled) { background: #26405b; }
+.btn:disabled { opacity: .38; cursor: not-allowed; }
+.btn.warn { border-color: #8a6a28; background: #3a2f16; }
+.btn.ok { border-color: #2c6b43; background: #17331f; }
+.btn.danger { border-color: #8a3038; background: #3a171b; }
+.btn.primary { border-color: #2c5d99; background: #173d63; }
+.btn.ghost { background: transparent; }
+.rebuild { margin-top: 14px; }
+.rebuild-head { display: flex; justify-content: space-between; margin-bottom: 6px; }
+.progress { height: 12px; background: #0e1822; border-radius: 6px; overflow: hidden; border: 1px solid #243447; }
+#progress-bar { height: 100%; width: 0; background: linear-gradient(90deg, #3d8bd4, #67b6ff); transition: width .3s; }
+.muted { color: #7d8fa3; margin-top: 8px; font-size: 13px; }
+.hidden { display: none; }
+.table-wrap { max-height: 460px; overflow: auto; border: 1px solid #243447; border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 7px 12px; border-bottom: 1px solid #223142; text-align: left; font-size: 13px; }
+th { position: sticky; top: 0; background: #1b2a3a; z-index: 1; }
+td.mono, .mono { font-family: ui-monospace, Menlo, Consolas, monospace; }
+.match-yes { color: #57d987; }
+.match-no { color: #ff8f9a; font-weight: 700; }
+.offline-cell { color: #5b6b7c; font-style: italic; }
+.dirty-tag { color: #f0c36d; font-size: 11px; border: 1px solid #7a5c1e; border-radius: 4px; padding: 0 5px; margin-left: 6px; }
+.editor label { display: block; margin-bottom: 10px; color: #9fb2c6; }
+.editor-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+input, select, textarea {
+  background: #0e1822; color: #d7e0ea; border: 1px solid #2c4058;
+  border-radius: 6px; padding: 8px 10px; font-size: 13px;
+}
+input[type=number] { width: 90px; }
+textarea { width: 100%; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.hex { background: #0e1822; padding: 10px; border-radius: 6px; overflow: auto; font-size: 12px; }
+.events { list-style: none; margin: 0; padding: 0; max-height: 260px; overflow: auto; }
+.events li { padding: 5px 0; border-bottom: 1px solid #1d2c3c; font-size: 13px; }
+.events .t { color: #5f7388; margin-right: 8px; font-family: ui-monospace, monospace; }
+.events li.warn .msg { color: #f0c36d; }
+.events li.error .msg { color: #ff8f9a; }
+.toast {
+  position: fixed; right: 24px; bottom: 24px; max-width: 420px;
+  background: #20324a; border: 1px solid #3b5f86; border-radius: 8px;
+  padding: 12px 16px; color: #dce8f5;
+}
+.toast.error { background: #3d171c; border-color: #7c2730; }

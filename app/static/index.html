@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双盘镜像替换演练台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>双盘镜像替换演练台 <span class="sub">4 KiB 整块读写 · 本地镜像文件 · 后台重建</span></h1>
+  <div class="badges">
+    <span id="state-badge" class="badge">--</span>
+    <span id="disk-a-chip" class="chip">主盘 A</span>
+    <span id="disk-b-chip" class="chip">替换盘 B</span>
+    <span id="meta-chip" class="chip meta"></span>
+  </div>
+</header>
+
+<section class="panel">
+  <h2>盘位操作</h2>
+  <div class="controls">
+    <button id="btn-detach-b" class="btn warn">替换盘 B 掉线</button>
+    <button id="btn-attach-same" class="btn ok">B 原盘接回（只补未同步块）</button>
+    <button id="btn-attach-empty" class="btn ok">B 换空盘（从头全量重建）</button>
+    <button id="btn-detach-a" class="btn danger">主盘 A 离线（只读，从 B 读回）</button>
+    <button id="btn-attach-a" class="btn ok">主盘 A 接回（恢复镜像）</button>
+    <button id="btn-reset" class="btn ghost">重置演练环境</button>
+  </div>
+  <div id="rebuild-box" class="rebuild hidden">
+    <div class="rebuild-head">
+      <span id="rebuild-title">后台重建中</span>
+      <span id="rebuild-count"></span>
+    </div>
+    <div class="progress"><div id="progress-bar"></div></div>
+    <div id="rebuild-detail" class="muted"></div>
+  </div>
+  <div id="dirty-box" class="muted"></div>
+  <div id="verify-box" class="muted"></div>
+</section>
+
+<section class="panel">
+  <h2>块浏览器（整块 4096 字节）</h2>
+  <div class="table-wrap">
+  <table id="block-table">
+    <thead>
+      <tr>
+        <th>块号</th>
+        <th>主盘 A（CRC32 / 有效字节）</th>
+        <th>替换盘 B（CRC32 / 有效字节）</th>
+        <th>一致性</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>块详情与写入</h2>
+  <div class="editor">
+    <div class="editor-row">
+      <label>块号
+        <input type="number" id="edit-index" min="0" value="0">
+      </label>
+      <label>读取来源
+        <select id="edit-disk">
+          <option value="logical">逻辑读（A 在线读 A，A 离线读 B）</option>
+          <option value="a">物理读主盘 A</option>
+          <option value="b">物理读替换盘 B</option>
+        </select>
+      </label>
+      <button id="btn-read" class="btn">读块</button>
+    </div>
+    <label>内容编码
+      <select id="edit-encoding">
+        <option value="utf8">UTF-8 文本（不足 4 KiB 自动零填充）</option>
+        <option value="base64">Base64（解码后必须正好 4096 字节，或更短则零填充）</option>
+      </select>
+    </label>
+    <textarea id="edit-data" rows="6" placeholder="输入要写入该块的内容；写入按 4 KiB 整块提交"></textarea>
+    <div class="editor-row">
+      <button id="btn-write" class="btn primary">整块写入（PUT）</button>
+      <span id="write-result" class="muted"></span>
+    </div>
+    <details>
+      <summary>原始 HEX（前 128 字节）</summary>
+      <pre id="edit-hex" class="hex"></pre>
+    </details>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>事件日志</h2>
+  <ul id="event-log" class="events"></ul>
+</section>
+
+<div id="toast" class="toast hidden"></div>
+<script src="app.js"></script>
+</body>
+</html>

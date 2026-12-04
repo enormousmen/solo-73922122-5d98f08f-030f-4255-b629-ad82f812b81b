@@ -1,0 +1,17 @@
+services:
+  mirror-drill:
+    build: .
+    image: mirror-drill:latest
+    container_name: mirror-drill
+    ports:
+      - "8000:8000"
+    volumes:
+      - mirror-data:/data
+    environment:
+      # 每盘 128 块 × 4 KiB = 512 KiB；重建每块 sleep 0.02s，便于观察进度
+      MIRROR_NUM_BLOCKS: "128"
+      MIRROR_REBUILD_DELAY: "0.02"
+    restart: unless-stopped
+
+volumes:
+  mirror-data:
